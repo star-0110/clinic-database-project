@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from tkcalendar import DateEntry
+import appointment
 
 root = tk.Tk()
 root.title("Clinic Management System")
@@ -15,6 +16,28 @@ titleLabel = tk.Label(
     font=("Arial", 20, "bold")
 )
 titleLabel.pack(pady=10)
+
+# functions #
+
+def add_appointment():
+    appointment.create(
+        patientEntry.get(),
+        doctorEntry.get(),
+        roomEntry.get(),
+        staffEntry.get(),
+        dateEntry.get(),
+        timeEntry.get()
+    )
+    refresh_appointments()
+
+def refresh_appointments():
+    for row in appointmentTable.get_children():
+        appointmentTable.delete(row)
+
+    rows = appointment.load()
+
+    for row in rows:
+        appointmentTable.insert("", "end", values=row)
 
 # form elements #
 
@@ -74,7 +97,8 @@ buttonFrame.pack(pady=10)
 addButton = tk.Button(
     buttonFrame,
     text="Add",
-    width=15
+    width=15,
+    command=add_appointment
 )
 addButton.pack(side="left", padx=5)
 
@@ -139,4 +163,5 @@ for col in columns:
     appointmentTable.heading(col, text=col)
     appointmentTable.column(col, width=120, anchor="center")
 
+refresh_appointments()
 root.mainloop()
