@@ -59,17 +59,13 @@ CREATE TABLE Doctors (
 );
 
 CREATE TABLE Appointments (
-    AppointmentID INT NOT NULL PRIMARY KEY,
+    AppointmentID INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
     PatientID INT NOT NULL,
     DoctorID INT NOT NULL,
     RoomID INT,
     StaffID INT,
     AppointmentDate DATE NOT NULL,
-    AppointmentTime TIME NOT NULL,
-    FOREIGN KEY (PatientID) REFERENCES Patients(PatientID),
-    FOREIGN KEY (DoctorID) REFERENCES Doctors(DoctorID),
-    FOREIGN KEY (RoomID) REFERENCES ExamRooms(RoomID),
-    FOREIGN KEY (StaffID) REFERENCES Staff(StaffID)
+    AppointmentTime TIME NOT NULL
 );
 
 CREATE TABLE MedicalRecords (
@@ -151,13 +147,14 @@ VALUES
 (4, 4, 'Dr. Heba Samir', '01044444444', 'DOC1004'),
 (5, 5, 'Dr. Yasser Omar', '01055555555', 'DOC1005');
 
-INSERT INTO Appointments (AppointmentID, PatientID, DoctorID, RoomID, StaffID, AppointmentDate, AppointmentTime)
+INSERT INTO Appointments
+(PatientID, DoctorID, RoomID, StaffID, AppointmentDate, AppointmentTime)
 VALUES
-(1, 1, 1, 1, 1, '2026-11-23', '10:00:00'),
-(2, 2, 2, 2, 2, '2026-11-23', '11:00:00'),
-(3, 3, 3, 3, 1, '2026-11-24', '12:00:00'),
-(4, 4, 4, 4, 5, '2026-11-24', '13:00:00'),
-(5, 5, 5, 5, 4, '2026-11-25', '14:00:00');
+(1, 1, 1, 1, '2026-11-23', '10:00:00'),
+(2, 2, 2, 2, '2026-11-23', '11:00:00'),
+(3, 3, 3, 1, '2026-11-24', '12:00:00'),
+(4, 4, 4, 5, '2026-11-24', '13:00:00'),
+(5, 5, 5, 4, '2026-11-25', '14:00:00');
 
 INSERT INTO Invoices (InvoiceID, AppointmentID, Amount, PaymentMethod)
 VALUES
