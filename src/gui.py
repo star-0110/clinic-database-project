@@ -25,8 +25,8 @@ def add_appointment():
         doctorEntry.get(),
         roomEntry.get(),
         staffEntry.get(),
-        dateEntry.get(),
-        timeEntry.get()
+        dateEntry.get_date(),
+        timeEntry.get() + ":00"
     )
     refresh_appointments()
 
@@ -37,7 +37,42 @@ def refresh_appointments():
     rows = appointment.load()
 
     for row in rows:
+        row = list(row)
+
+        row[5] = row[5].strftime("%Y-%m-%d") if row[5] else ""
+        row[6] = row[6].strftime("%H:%M") if row[6] else ""
+
         appointmentTable.insert("", "end", values=row)
+
+def select_appointment(event):
+    selected = appointmentTable.selection()
+
+    if selected:
+        values = appointmentTable.item(selected[0], "values")
+
+        patientEntry.delete(0, tk.END)
+        patientEntry.insert(0, values[1])
+
+        doctorEntry.delete(0, tk.END)
+        doctorEntry.insert(0, values[2])
+
+        roomEntry.delete(0, tk.END)
+        roomEntry.insert(0, values[3])
+
+        staffEntry.delete(0, tk.END)
+        staffEntry.insert(0, values[4])
+
+        dateEntry.set_date(values[5])
+        timeEntry.set(values[6])
+
+def clear_fields():
+    patientEntry.delete(0, tk.END)
+    doctorEntry.delete(0, tk.END)
+    roomEntry.delete(0, tk.END)
+    staffEntry.delete(0, tk.END)
+
+    dateEntry.set_date(dateEntry._date)
+    timeEntry.set("")
 
 # form elements #
 
@@ -119,7 +154,8 @@ deleteButton.pack(side="left", padx=5)
 clearButton = tk.Button(
     buttonFrame,
     text="Clear",
-    width=15
+    width=15,
+    command=clear_fields
 )
 clearButton.pack(side="left", padx=5)
 
@@ -163,5 +199,6 @@ for col in columns:
     appointmentTable.heading(col, text=col)
     appointmentTable.column(col, width=120, anchor="center")
 
+appointmentTable.bind("<<TreeviewSelect>>", select_appointment)
 refresh_appointments()
 root.mainloop()

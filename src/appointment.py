@@ -19,7 +19,7 @@ def create(patient_id, doctor_id, room_id, staff_id, appointment_date, appointme
     query = """
         INSERT INTO appointments
         (PatientID, DoctorID, RoomID, StaffID, AppointmentDate, AppointmentTime)
-        VALUES (%s, %s, %s, %s, %s, %s)
+        VALUES (?, ?, ?, ?, ?, ?)
     """
 
     values = (

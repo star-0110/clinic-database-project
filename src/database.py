@@ -1,14 +1,17 @@
-import os
-import mysql.connector
-from dotenv import load_dotenv
-
-load_dotenv()
+import pyodbc
 
 def connect_db():
-    return mysql.connector.connect(
-        host=os.getenv("DB_HOST"),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME"),
-        port=3306
-    )
+    try:
+        conn = pyodbc.connect(
+            "DRIVER={ODBC Driver 18 for SQL Server};"
+            "SERVER=localhost;"
+            "DATABASE=clinic_db;"
+            "Trusted_Connection=yes;"
+            "TrustServerCertificate=yes;"
+        )
+
+        return conn
+
+    except pyodbc.Error as e:
+        print("Database connection failed:", e)
+        return None
