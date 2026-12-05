@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 from tkcalendar import DateEntry
 import appointment
 
@@ -29,6 +29,43 @@ def add_appointment():
         timeEntry.get() + ":00"
     )
     refresh_appointments()
+
+def delete_appointment():
+    selected = appointmentTable.selection()
+
+    if not selected:
+        messagebox.showwarning(
+            "Warning",
+            "Please select an appointment to delete."
+        )
+        return
+
+    values = appointmentTable.item(selected[0], "values")
+
+    appointment_id = values[0]
+
+    confirm = messagebox.askyesno(
+        "Confirm Delete",
+        "Are you sure you want to delete this appointment?"
+    )
+
+    if confirm:
+        try:
+            appointment.delete(appointment_id)
+
+            refresh_appointments()
+            clear_fields()
+
+            messagebox.showinfo(
+                "Success",
+                "Appointment deleted successfully."
+            )
+
+        except Exception as e:
+            messagebox.showerror(
+                "Error",
+                f"Could not delete appointment.\n{e}"
+            )
 
 def refresh_appointments():
     for row in appointmentTable.get_children():
@@ -147,7 +184,8 @@ updateButton.pack(side="left", padx=5)
 deleteButton = tk.Button(
     buttonFrame,
     text="Delete",
-    width=15
+    width=15,
+    command=delete_appointment
 )
 deleteButton.pack(side="left", padx=5)
 
