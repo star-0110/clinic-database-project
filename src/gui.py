@@ -67,6 +67,51 @@ def delete_appointment():
                 f"Could not delete appointment.\n{e}"
             )
 
+def update_appointment():
+    selected = appointmentTable.selection()
+
+    if not selected:
+        messagebox.showwarning(
+            "Warning",
+            "Please select an appointment to update."
+        )
+        return
+
+    if not timeEntry.get():
+        messagebox.showwarning(
+            "Warning",
+            "Please choose a time."
+        )
+        return
+
+    values = appointmentTable.item(selected[0], "values")
+    appointment_id = values[0]
+
+    try:
+        appointment.update(
+            appointment_id,
+            patientEntry.get(),
+            doctorEntry.get(),
+            roomEntry.get(),
+            staffEntry.get(),
+            dateEntry.get_date(),
+            timeEntry.get() + ":00"
+        )
+
+        refresh_appointments()
+        clear_fields()
+
+        messagebox.showinfo(
+            "Success",
+            "Appointment updated successfully."
+        )
+
+    except Exception as e:
+        messagebox.showerror(
+            "Error",
+            f"Could not update appointment.\n{e}"
+        )
+
 def refresh_appointments():
     for row in appointmentTable.get_children():
         appointmentTable.delete(row)
@@ -177,7 +222,8 @@ addButton.pack(side="left", padx=5)
 updateButton = tk.Button(
     buttonFrame,
     text="Update",
-    width=15
+    width=15,
+    command=update_appointment
 )
 updateButton.pack(side="left", padx=5)
 
