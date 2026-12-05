@@ -36,3 +36,18 @@ def create(patient_id, doctor_id, room_id, staff_id, appointment_date, appointme
 
     cursor.close()
     db.close()
+
+def delete(appointment_id):
+    db = connect_db()
+    cursor = db.cursor()
+
+    query = """
+        DELETE FROM appointments
+        WHERE AppointmentID = ?
+    """
+
+    cursor.execute(query, (appointment_id,))
+    db.commit()
+
+    cursor.close()
+    db.close()
