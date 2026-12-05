@@ -41,12 +41,8 @@ def delete(appointment_id):
     db = connect_db()
     cursor = db.cursor()
 
-    query = """
-        DELETE FROM appointments
-        WHERE AppointmentID = ?
-    """
-
-    cursor.execute(query, (appointment_id,))
+    cursor.execute("DELETE FROM MedicalRecords WHERE AppointmentID = ?", (appointment_id,))
+    cursor.execute("DELETE FROM Appointments WHERE AppointmentID = ?", (appointment_id,))
     db.commit()
 
     cursor.close()
