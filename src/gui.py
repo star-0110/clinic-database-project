@@ -291,4 +291,6 @@ for col in columns:
 
 appointmentTable.bind("<<TreeviewSelect>>", select_appointment)
 refresh_appointments()
-root.mainloop()
+
+def run():
+    root.mainloop()
