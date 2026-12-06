@@ -28,7 +28,13 @@ def add_appointment():
         dateEntry.get_date(),
         timeEntry.get() + ":00"
     )
+    
     refresh_appointments()
+    clear_fields()
+
+    messagebox.showinfo(
+                    "Success",
+                    "Appointment created successfully.") 
 
 def delete_appointment():
     selected = appointmentTable.selection()
